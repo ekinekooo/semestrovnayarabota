@@ -1,0 +1,267 @@
+<div class="ets-wrap">
+  <!-- üst çubuk: konum / tarih / misafir ve ara -->
+  <form class="ets-search" action="/hotels" method="get">
+    <div class="pill">
+      <span class="ico">📍</span>
+      <input name="city" value="{{City}}" placeholder="Nereye?" />
+    </div>
+
+    <div class="pill">
+      <span class="ico">📅</span>
+      <input name="checkIn" value="{{CheckIn}}" placeholder="Giriş" />
+    </div>
+
+    <div class="pill">
+      <span class="ico">📅</span>
+      <input name="checkOut" value="{{CheckOut}}" placeholder="Çıkış" />
+    </div>
+
+    <div class="pill short">
+      <span class="ico">👥</span>
+      <input type="number" min="1" name="guests" value="{{Guests}}" />
+    </div>
+
+    <div class="pill short">
+      <span class="ico">⭐</span>
+      <input type="number" min="0" max="5" name="minStars" value="{{MinStars}}" placeholder="Min" />
+    </div>
+
+    <button class="ets-btn">Ara</button>
+  </form>
+
+  <!-- başlık ve SIRALAMA (tek) -->
+  <div class="ets-head">
+    <div>
+      <h1>Oteller</h1>
+      <div class="sub">{{CheckIn}} → {{CheckOut}} • {{Guests}} misafir</div>
+    </div>
+
+    <!-- sadece sıralamayı gönderen küçük form -->
+    <form method="get" action="/hotels" style="display:flex;align-items:center;gap:8px">
+      <input type="hidden" name="city"     value="{{City}}">
+      <input type="hidden" name="checkIn"  value="{{CheckIn}}">
+      <input type="hidden" name="checkOut" value="{{CheckOut}}">
+      <input type="hidden" name="guests"   value="{{Guests}}">
+      <input type="hidden" name="minStars" value="{{MinStars}}">
+      <label class="sort">
+        <span>Sırala:</span>
+        <select name="order" id="order" onchange="this.form.submit()">
+          <option value="rec"        {{#if (eq Order "rec")}}selected{{/if}}>Önerilen</option>
+          <option value="price_asc"  {{#if (eq Order "price_asc")}}selected{{/if}}>Fiyat (Artan)</option>
+          <option value="price_desc" {{#if (eq Order "price_desc")}}selected{{/if}}>Fiyat (Azalan)</option>
+          <option value="stars_desc" {{#if (eq Order "stars_desc")}}selected{{/if}}>Yıldız (Yüksek)</option>
+        </select>
+      </label>
+    </form>
+  </div>
+
+  <!-- 2 sütun: sol filtre – sağ liste -->
+  <div class="ets-grid">
+    <!-- SOL: SADECE GÖRÜNÜŞ FİLTRELERİ (çalışmaz) -->
+    <aside class="ets-filters">
+      <div class="ets-filter-group">
+        <h3>En Çok Tercih Edilen Filtreler</h3>
+        <label class="row"><input type="checkbox" disabled> Ultra Her Şey Dahil <span class="count">(268)</span></label>
+        <label class="row"><input type="checkbox" disabled> 9 ve üstü <span class="count">(271)</span></label>
+        <label class="row"><input type="checkbox" disabled> Aquapark <span class="count">(409)</span></label>
+        <label class="row"><input type="checkbox" disabled> Denize Sıfır <span class="count">(308)</span></label>
+      </div>
+
+      <hr>
+
+      <div class="ets-filter-group">
+        <h3>Fiyat Aralığı</h3>
+        <div class="price-row">
+          <input placeholder="0" disabled>
+          <input placeholder="0" disabled>
+          <button class="mini" disabled>Ara</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="ets-filter-group">
+        <h3>Ödeme Seçenekleri</h3>
+        <label class="row"><input type="checkbox" disabled> Ücretsiz İptal</label>
+        <label class="row"><input type="checkbox" disabled> Hemen Öde</label>
+        <label class="row"><input type="checkbox" disabled> Tesise Öde</label>
+        <label class="row"><input type="checkbox" disabled> Kredi Kartsız Rezervasyon</label>
+      </div>
+
+      <hr>
+
+      <div class="ets-filter-group">
+        <h3>Misafir Puanı</h3>
+        <label class="row"><input type="checkbox" disabled> 9 ve üstü <span class="count">(271)</span></label>
+        <label class="row"><input type="checkbox" disabled> 8 ve üstü <span class="count">(638)</span></label>
+        <label class="row"><input type="checkbox" disabled> 7 ve üstü <span class="count">(818)</span></label>
+        <a class="more" href="javascript:void(0)">Daha Fazla Görüntüle ▾</a>
+      </div>
+
+      <hr>
+
+      <div class="ets-filter-group">
+        <h3>Konaklama Tipi</h3>
+        <label class="row"><input type="checkbox" disabled> Sadece Oda <span class="count">(489)</span></label>
+        <label class="row"><input type="checkbox" disabled> Oda Kahvaltı <span class="count">(668)</span></label>
+        <label class="row"><input type="checkbox" disabled> Yarım Pansiyon <span class="count">(129)</span></label>
+        <a class="more" href="javascript:void(0)">Daha Fazla Görüntüle ▾</a>
+      </div>
+
+      <hr>
+
+      <div class="ets-filter-group">
+        <h3>Temalar</h3>
+        <div class="chip-grid">
+          <span class="chip muted">Aile Dostu</span>
+          <span class="chip">Balayı</span>
+          <span class="chip">Çocuk Dostu</span>
+          <span class="chip">Spa</span>
+          <span class="chip">Aqua Park</span>
+          <span class="chip">Denize Sıfır</span>
+        </div>
+      </div>
+
+      <button class="ets-btn" style="width:100%; margin-top:12px" disabled>Filtreleri Uygula</button>
+    </aside>
+
+    <!-- SAĞ: kart liste -->
+    <section class="ets-list">
+      {{#each Hotels}}
+      <article class="ets-card">
+        <!-- görsel -->
+        <a class="photo" href="/hotels/{{Id}}">
+          <img
+            src="{{Image}}"
+            alt="{{Name}}"
+            onerror="this.onerror=null;this.src='/img/stock-hotels/default.jpg';"
+          />
+          <span class="badge">Kışa Özel Fırsat</span>
+          <button class="fav" title="Favori" type="button">♡</button>
+        </a>
+
+        <!-- orta içerik -->
+        <div class="mid">
+          <a href="/hotels/{{Id}}" class="title">{{Name}}</a>
+          <div class="meta">
+            📍 {{Location}}
+            <span class="sep">·</span>
+            ⭐ {{Stars}}
+            {{#if Score}}<span class="sep">·</span><b>{{Score}}</b> Puan{{/if}}
+          </div>
+
+          <div class="chips">
+            <span class="chip">Denize Sıfır</span>
+            <span class="chip">Balayı</span>
+            <span class="chip">Çocuk Dostu</span>
+          </div>
+
+          <div class="note">Maximum ile sepette <b>%5 ek indirim!</b></div>
+        </div>
+
+        <!-- sağ fiyat kutusu -->
+        <div class="pricebox">
+          {{#if DiscountText}}<div class="disc">{{DiscountText}}</div>{{/if}}
+          <div class="pcol">
+            {{#if Nights}}<div class="nights">{{Nights}} Gece</div>{{/if}}
+            {{#if Strike}}<div class="strike">{{Strike}} TL</div>{{/if}}
+            {{#if Price}}<div class="price">{{Price}} TL</div>{{/if}}
+          </div>
+          <a class="ets-btn ghost" href="/hotels/{{Id}}">Oteli incele →</a>
+        </div>
+      </article>
+      {{/each}}
+    </section>
+  </div>
+</div>
+
+<style>
+  /* yapı */
+  .ets-wrap { max-width: 1200px; margin: 0 auto; padding: 18px; }
+  .muted { color: #5f728d; }
+  .ets-btn {
+    background: #0a66ff; color: #fff; border: 0; border-radius: 12px;
+    padding: 0 16px; height: 44px; font-weight: 700; cursor: pointer;
+  }
+  .ets-btn[disabled] { opacity: .6; cursor: not-allowed; }
+  .ets-btn.ghost {
+    background: #0a66ff; color: #fff; text-decoration: none; display: inline-block;
+    text-align: center; border-radius: 12px; padding: 10px 12px; font-weight: 700;
+  }
+
+  .ets-head { display: flex; justify-content: space-between; align-items: end; margin: 6px 0 14px; }
+  .ets-head h1 { margin: 0; font-size: 32px; line-height: 1.2; }
+  .sub { color:#5f728d; font-weight:600; margin-top:4px; }
+  .sort select { height: 40px; border-radius: 10px; border: 1px solid #dfe6f2; padding: 0 10px; }
+
+  /* arama çubuğu */
+  .ets-search { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .pill {
+    display: flex; align-items: center; gap: 8px; height: 48px;
+    border: 1px solid #e5ebf4; border-radius: 14px; padding: 0 12px; background: #fff; min-width: 220px;
+  }
+  .pill.short { min-width: 110px; }
+  .pill input { border: 0; outline: none; height: 100%; width: 100%; font-size: 14px; background: transparent; }
+  .pill .ico { opacity: 0.75; }
+
+  /* grid */
+  .ets-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+  @media (max-width: 980px) { .ets-grid { grid-template-columns: 1fr; } }
+
+  /* sol filtre (sadece görünüş) */
+  .ets-filters { background: #f7f9fc; border: 1px solid #e9eef5; border-radius: 12px; padding: 14px; }
+  .ets-filters h3 { margin: 6px 0 8px; font-size: 16px; }
+  .ets-filters hr { border: 0; border-top: 1px solid #e9eef5; margin: 12px 0; }
+  .row { display:flex; gap:8px; align-items:center; margin:8px 0; color:#2a3b52; }
+  .row input[disabled] { accent-color: #0a66ff; }
+  .count { color:#98a4b3; margin-left:6px; }
+  .price-row { display:flex; gap:8px; }
+  .price-row input {
+    height:38px; border:1px solid #dfe6f2; border-radius:10px; padding:0 10px; width:100%; background:#fff;
+  }
+  .price-row .mini { height:38px; border-radius:10px; border:0; background:#0a66ff; color:#fff; padding:0 12px; opacity:.6; cursor:not-allowed; }
+
+  .chip-grid { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip {
+    background:#f0f4fa; border:1px solid #e3eaf4; border-radius:999px; padding:6px 10px;
+    font-size:12px; color:#2a3b52; font-weight:600;
+  }
+  .chip.muted { opacity:.7; }
+  .more { display:inline-block; margin-top:6px; color:#0a66ff; font-weight:700; font-size:13px; text-decoration:none; }
+
+  /* kartlar */
+  .ets-list { display:flex; flex-direction:column; gap:14px; }
+  .ets-card {
+    display:grid; grid-template-columns: 220px 1fr 220px; gap:14px;
+    border:1px solid #e9eef5; border-radius:12px; background:#fff; overflow:hidden;
+  }
+  @media (max-width: 980px) { .ets-card { grid-template-columns:1fr; } }
+
+  .photo { position:relative; display:block; }
+  .photo img { width:100%; height:100%; object-fit:cover; aspect-ratio:16/12; background:#f6f8fb; display:block; }
+  .badge {
+    position:absolute; left:10px; top:10px; background:#e8f2ff; color:#0a66ff;
+    border-radius:20px; padding:4px 10px; font-weight:700; font-size:12px;
+  }
+  .fav {
+    position:absolute; right:10px; top:10px; border:0; background:#fff;
+    border-radius:999px; width:34px; height:34px; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.08);
+  }
+
+  .mid { padding:14px 6px 14px 0; }
+  .title { font-size:20px; line-height:1.25; color:#0f2236; text-decoration:none; font-weight:800; }
+  .meta { color:#4b5d75; margin:6px 0 10px; }
+  .sep { margin:0 6px; color:#98a4b3; }
+
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .note { margin-top:10px; color:#0a66ff; font-weight:700; font-size:13px; }
+
+  /* fiyat kutusu */
+  .pricebox { border-left:1px solid #e9eef5; padding:14px; display:flex; flex-direction:column; justify-content:center; }
+  @media (max-width:980px) { .pricebox { border-left:0; border-top:1px solid #e9eef5; } }
+  .disc { align-self:flex-start; background:#e8f2ff; color:#0a66ff; font-weight:700; border-radius:20px; padding:4px 10px; margin-bottom:8px; }
+  .pcol { text-align:right; }
+  .nights { color:#4b5d75; margin-bottom:4px; }
+  .strike { color:#98a4b3; text-decoration: line-through; }
+  .price { font-size:22px; font-weight:800; color:#0f2236; }
+</style>

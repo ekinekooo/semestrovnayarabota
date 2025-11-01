@@ -1,0 +1,14 @@
+<h2>{{Title}} — {{Hotel.Name}}</h2>
+<form class="grid form" method="post" action="{{Action}}">
+  <input name="name" value="{{Room.Name}}" placeholder="Oda adı" required />
+  <input name="capacity" type="number" min="1" value="{{Room.Capacity}}" />
+  <input
+    name="price"
+    type="number"
+    step="0.01"
+    value="{{Room.PricePerNight}}"
+  />
+  <input name="quantity" type="number" min="1" value="{{Room.Quantity}}" />
+  <button class="btn">Kaydet</button>
+  <a class="btn btn-outline" href="/admin/hotels/{{Hotel.Id}}/rooms">Geri</a>
+</form>

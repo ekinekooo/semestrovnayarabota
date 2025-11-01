@@ -1,0 +1,219 @@
+<h2>Rezervasyon — {{Hotel.Name}}</h2>
+
+{{#if Error}}
+<div class="alert ok" style="background: #1a0f0f; border-color: #6b2a2a">
+  Hata: {{Error}}
+</div>
+{{/if}}
+
+<div class="card">
+  <h3>{{Room.Name}}</h3>
+  <div class="muted">
+    Kapasite: {{Room.Capacity}} · Gecelik: {{Room.PricePerNight}},00 · Stok:
+    {{Room.Quantity}}
+  </div>
+  <!-- Canlı müsaitlik bilgisi -->
+  <div id="availInfo" class="muted" style="margin-top: 6px" aria-live="polite">
+    Müsaitlik: —
+  </div>
+</div>
+
+<form
+  class="booking-grid"
+  method="post"
+  action="/booking/create"
+  id="bookingForm"
+>
+  <!-- controller için gerekli gizli alanlar -->
+  <input type="hidden" name="hotelId" value="{{Hotel.Id}}" />
+  <input type="hidden" name="roomTypeId" value="{{Room.Id}}" />
+
+  <div>
+    <label>Giriş</label>
+    <input name="checkIn" type="date" value="{{Today}}" required />
+  </div>
+
+  <div>
+    <label>Çıkış</label>
+    <input name="checkOut" type="date" value="{{Tomorrow}}" required />
+  </div>
+
+  <div>
+    <label>Oda Sayısı</label>
+    <input
+      id="rooms"
+      name="rooms"
+      type="number"
+      min="1"
+      max="50"
+      value="1"
+      required
+    />
+  </div>
+
+  <div>
+    <label>Ad Soyad</label>
+    <input
+      name="fullName"
+      placeholder="Kart üzerindeki ad"
+      required
+      pattern="[A-Za-zÇĞİÖŞÜçğıöşü\s'-]{2,}"
+      title="Yalnızca harf/boşluk/-; en az 2 karakter"
+    />
+  </div>
+
+  <div>
+    <label>Kart No</label>
+    <input
+      name="cardNo"
+      inputmode="numeric"
+      placeholder="1111 2222 3333 4444"
+      required
+      pattern="(?:\d{4}[ ]?){3}\d{4}"
+      title="16 haneli kart numarası (boşluk olabilir)"
+    />
+  </div>
+
+  <div class="full">
+    <button id="submitBtn" class="btn" type="submit" style="width: 260px">
+      Onayla ve Öde
+    </button>
+  </div>
+</form>
+
+<script>
+  (function () {
+    const form = document.getElementById("bookingForm");
+    const inEl = form.querySelector("input[name=checkIn]");
+    const outEl = form.querySelector("input[name=checkOut]");
+    const roomsEl = form.querySelector("input[name=rooms]");
+    const hotelId = form.querySelector("input[name=hotelId]").value;
+    const roomId = form.querySelector("input[name=roomTypeId]").value;
+    const availEl = document.getElementById("availInfo");
+    const btn = document.getElementById("submitBtn");
+
+    // ---- Yardımcılar ----
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = today.toISOString().slice(0, 10);
+    const toIso = (d) => d.toISOString().slice(0, 10);
+    const addDays = (d, n) => {
+      const x = new Date(d);
+      x.setDate(x.getDate() + n);
+      return x;
+    };
+
+    // ---- Geçmiş tarihi engelle + çıkış >= giriş+1 kuralı ----
+    function syncMinDates() {
+      if (!inEl.value || inEl.value < todayStr) inEl.value = todayStr;
+      inEl.min = todayStr;
+
+      const minOut = toIso(addDays(new Date(inEl.value), 1));
+      outEl.min = minOut;
+      if (!outEl.value || outEl.value <= inEl.value) outEl.value = minOut;
+    }
+    syncMinDates();
+
+    inEl.addEventListener("change", () => {
+      syncMinDates();
+      requestAvailability();
+    });
+    outEl.addEventListener("change", () => {
+      if (outEl.value <= inEl.value) outEl.value = outEl.min;
+      requestAvailability();
+    });
+
+    // Oda sayısı alanı: 1..max aralığını koru
+    roomsEl.addEventListener("input", () => {
+      const max = parseInt(roomsEl.max || "0", 10);
+      let v = parseInt(roomsEl.value || "1", 10);
+      if (max > 0 && v > max) v = max;
+      if (v < 1) v = 1;
+      roomsEl.value = v;
+      btn.disabled = (max > 0 && v > max) || max === 0;
+    });
+
+    // ---- canlı müsaitlik ----
+    let tmr;
+    function requestAvailability() {
+      clearTimeout(tmr);
+      tmr = setTimeout(async () => {
+        try {
+          availEl.textContent = "Müsaitlik kontrol ediliyor…";
+          btn.disabled = true;
+
+          const url = `/api/availability?hotelId=${encodeURIComponent(
+            hotelId
+          )}&checkIn=${encodeURIComponent(
+            inEl.value
+          )}&checkOut=${encodeURIComponent(outEl.value)}`;
+          const res = await fetch(url, {
+            headers: { Accept: "application/json" },
+          });
+          if (!res.ok) throw new Error("Sunucu hatası");
+          const data = await res.json();
+
+          const me = data.find((x) => String(x.roomTypeId) === String(roomId));
+          const available = me ? me.available ?? 0 : 0;
+
+          roomsEl.max = Math.max(0, available);
+          const want = parseInt(roomsEl.value || "1", 10);
+
+          availEl.textContent =
+            available > 0
+              ? `Müsaitlik: ${available} oda`
+              : "Bu tarih aralığında uygun oda yok";
+
+          btn.disabled = available <= 0 || want > available;
+        } catch (e) {
+          console.error(e);
+          availEl.textContent = "Müsaitlik alınamadı";
+          btn.disabled = false;
+        }
+      }, 250);
+    }
+
+    // İlk açılışta yükle
+    requestAvailability();
+
+    // Son güvenlik
+    form.addEventListener("submit", (e) => {
+      if (inEl.value < todayStr) {
+        e.preventDefault();
+        alert("Giriş tarihi geçmiş olamaz.");
+        syncMinDates();
+        return;
+      }
+      if (!outEl.value || outEl.value <= inEl.value) {
+        e.preventDefault();
+        alert("Çıkış tarihi, girişten sonra olmalı.");
+        syncMinDates();
+        return;
+      }
+      const max = parseInt(roomsEl.max || "0", 10);
+      const want = parseInt(roomsEl.value || "1", 10);
+      if (max === 0 || want > max) {
+        e.preventDefault();
+        alert(
+          "Yeterli oda yok. Lütfen tarihleri ya da oda sayısını değiştirin."
+        );
+        return;
+      }
+
+      // Ek istemci doğrulaması
+      const nameOk = /^[A-Za-zÇĞİÖŞÜçğıöşü\s'-]{2,}$/.test(
+        form.fullName.value || ""
+      );
+      const cardOk = /^(?:\d{4}[ ]?){3}\d{4}$/.test(form.cardNo.value || "");
+      if (!nameOk) {
+        e.preventDefault();
+        alert("Ad Soyad yalnızca harf/boşluk/- içerebilir (en az 2 karakter).");
+        form.fullName.focus();
+      } else if (!cardOk) {
+        e.preventDefault();
+        alert("Kart numarası 16 haneli olmalı (ör. 1111 2222 3333 4444).");
+        form.cardNo.focus();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,384 @@
+<div class="hd-wrap" data-hotel-id="{{Hotel.Id}}">
+  <!-- Üst Galeri + Sağ Mini Galeri -->
+  <section class="hd-hero">
+    <div class="big">
+      <img src="{{Hotel.ImageUrl}}" alt="{{Hotel.Name}}" />
+    </div>
+    <div class="thumbs">
+      {{#each Gallery}}
+      <img src="{{this}}" alt="galeri" />
+      {{/each}} {{#unless Gallery}}
+      <!-- Varsayılan küçük galeriler -->
+      <img src="/img/stock-hotels/courtyard.jpg" alt="" />
+      <img src="/img/stock-hotels/doubletreeaydin.jpg" alt="" />
+      <img src="/img/stock-hotels/salyapin.jpg" alt="" />
+      <img src="/img/stock-hotels/luciano.jpg" alt="" />
+      <img src="/img/stock-hotels/Park_Inn_by_Radisson_.jpg" alt="" />
+      <img src="/img/stock-hotels/Maxx-Royal-Kemer-Reso.jpg" alt="" />
+      {{/unless}}
+      <a class="gal-btn" href="#gallery">🖼️ Galeri</a>
+    </div>
+  </section>
+
+  <!-- Başlık + fiyat / aksiyon -->
+  <section class="hd-headbar">
+    <div>
+      <h1 class="title">{{Hotel.Name}}</h1>
+      <div class="sub">
+        ⭐ {{Hotel.Stars}} · {{Hotel.City}} {{#if Hotel.HasSpa}} · Spa{{/if}}
+      </div>
+    </div>
+    <div class="cta">
+      <div class="label">ETS’deki En İyi Fiyat</div>
+      <div class="price">{{PriceFrom}} TL</div>
+      <a class="btn" href="#rooms">Odaları Gör</a>
+    </div>
+  </section>
+
+  <!-- Sekmeler -->
+  <nav class="hd-tabs">
+    <a class="tab on" href="#genel">Genel Bakış</a>
+    <a class="tab" href="#rooms">Odalar</a>
+    <a class="tab" href="#yorumlar">Yorumlar</a>
+    <a class="tab" href="#konum">Çevre ve Konum</a>
+    <a class="tab" href="#tesis">Tesis Bilgileri</a>
+  </nav>
+
+  <!-- İçerik: Genel Bakış kartı -->
+  <section id="genel" class="hd-grid">
+    <article class="card">
+      <p class="desc">
+        {{#if Hotel.Description}} {{Hotel.Description}} {{else}} Antalya’nın
+        gözde tatil beldesinde yer alan {{Hotel.Name}}, geniş açık alanları,
+        yenilenen odaları ve aquaparkı ile keyifli bir tatil sunar. Ortak
+        alanlar ve odalar 2025 sezonu için elden geçirilmiştir. {{/if}}
+      </p>
+
+      <div class="chips">
+        <span class="chip">💧 Jakuzili Odalar</span>
+        <span class="chip">💍 Balayı</span>
+        <span class="chip">🏖️ Özel Plaj</span>
+        <span class="chip">💙 Romantik</span>
+        <span class="chip">🌊 Denize Sıfır</span>
+        <span class="chip">♿ T. Sandalyeye Uygun</span>
+        <span class="chip">👶 Bebek Dostu</span>
+        <span class="chip">🧒 Çocuk Dostu</span>
+        <span class="chip">🩺 Özel Sağlık Talebi</span>
+      </div>
+
+      <a class="btn ghost" href="#allfeatures"
+        >Bu Tesisin Tüm Özelliklerini Gör</a
+      >
+    </article>
+
+    <aside class="score card">
+      <div class="score-num">{{Score}}</div>
+      <div class="score-text">Çok iyi</div>
+      <a class="score-link" href="#yorumlar">{{ReviewCount}} Otelpuan Yorumu</a>
+
+      <div class="promo">
+        <img
+          src="{{PromoImage}}"
+          alt="kampanya"
+          onerror="this.src='/img/stock-hotels/doubletreeaydin.jpg'"
+        />
+      </div>
+    </aside>
+  </section>
+
+  <!-- Odalar -->
+  <section id="rooms" class="rooms card">
+    <h2>Odalar</h2>
+
+    <div class="card" id="ajaxAvail">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: end">
+        <label
+          >Oda
+          <select id="js-room-sel">
+            {{#each Rooms}}
+            <option value="{{Id}}">{{Name}}</option>
+            {{/each}}
+          </select>
+        </label>
+        <label>Giriş <input id="checkInAjax" type="date" /></label>
+        <label>Çıkış <input id="checkOutAjax" type="date" /></label>
+        <button
+          class="btn sm"
+          id="chkAvail"
+          type="button"
+          data-hotel-id="{{Hotel.Id}}"
+        >
+          Uygunluk
+        </button>
+        <span id="availResult" style="font-weight: 700"></span>
+      </div>
+    </div>
+
+    <div class="room-list">
+      {{#each Rooms}}
+      <article class="room" data-room-id="{{Id}}">
+        <img
+          src="{{ImageUrl}}"
+          alt="{{Name}}"
+          onerror="this.src='/img/stock-room/room1.jpg'"
+        />
+        <div class="r-mid">
+          <div class="r-title">{{Name}}</div>
+          <div class="r-meta">👥 {{Capacity}} kişi · Stok: {{Quantity}}</div>
+        </div>
+        <div class="r-right">
+          <div class="r-price">{{PricePerNight}} TL</div>
+          <a
+            class="btn sm"
+            href="/booking/new?hotelId={{HotelId}}&roomTypeId={{Id}}"
+            >Rezervasyon</a
+          >
+        </div>
+      </article>
+      {{/each}}
+    </div>
+  </section>
+
+  <!-- Alt bölümler -->
+  <section id="yorumlar" class="card">
+    <h2>Yorumlar</h2>
+    <p>
+      Bu bölüm sadece görsel placeholder. Dinamik yorumlar daha sonra bağlanır.
+    </p>
+  </section>
+
+  <section id="konum" class="card">
+    <h2>Çevre ve Konum</h2>
+    <p>Harita/konum bileşeni için placeholder.</p>
+  </section>
+
+  <section id="tesis" class="card">
+    <h2>Tesis Bilgileri</h2>
+    <ul class="feat">
+      <li>Check-in: 14:00</li>
+      <li>Check-out: 12:00</li>
+      <li>Evcil hayvan: Kabul edilmiyor</li>
+      <li>Otopark: Ücretsiz</li>
+    </ul>
+  </section>
+</div>
+
+<style>
+  .hd-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px;
+  }
+  .hd-hero {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+  }
+  .hd-hero .big {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .hd-hero .big img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+  .thumbs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 120px;
+    gap: 10px;
+    position: relative;
+  }
+  .thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .gal-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: #0a66ff;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .hd-headbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 12px 0 6px;
+  }
+  .title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .sub {
+    color: #627086;
+    margin-top: 6px;
+  }
+  .cta {
+    text-align: right;
+  }
+  .label {
+    font-size: 12px;
+    color: #7a8798;
+  }
+  .price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f2236;
+    margin: 2px 0 8px;
+  }
+  .btn {
+    background: #0a66ff;
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .btn.ghost {
+    background: #e8f2ff;
+    color: #0a66ff;
+  }
+  .btn.sm {
+    padding: 8px 12px;
+  }
+  .hd-tabs {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid #eef2f7;
+    margin: 8px 0 14px;
+  }
+  .tab {
+    padding: 12px 6px;
+    text-decoration: none;
+    color: #55657a;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab.on {
+    color: #0a66ff;
+    border-color: #0a66ff;
+    font-weight: 700;
+  }
+  .hd-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e9eef5;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .desc {
+    color: #2a3b52;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .chip {
+    border: 1px solid #e3eaf4;
+    background: #f4f7fb;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: #2a3b52;
+  }
+  .score {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .score-num {
+    background: #e8fbea;
+    color: #15803d;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 6px 10px;
+  }
+  .score-text {
+    font-weight: 700;
+  }
+  .score-link {
+    color: #0a66ff;
+    text-decoration: none;
+  }
+  .promo img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .rooms {
+    margin-top: 14px;
+  }
+  .room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .room {
+    display: grid;
+    grid-template-columns: 160px 1fr 200px;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid #e9eef5;
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .room img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .r-title {
+    font-weight: 800;
+    color: #0f2236;
+  }
+  .r-meta {
+    color: #6b7b90;
+    margin-top: 4px;
+  }
+  .r-right {
+    text-align: right;
+  }
+  .r-price {
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .feat {
+    margin: 0;
+    padding-left: 18px;
+    color: #2a3b52;
+  }
+  @media (max-width: 980px) {
+    .hd-hero {
+      grid-template-columns: 1fr;
+    }
+    .hd-grid {
+      grid-template-columns: 1fr;
+    }
+    .room {
+      grid-template-columns: 1fr;
+    }
+    .r-right {
+      text-align: left;
+    }
+  }
+</style>

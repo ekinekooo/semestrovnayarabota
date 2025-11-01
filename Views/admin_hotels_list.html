@@ -1,0 +1,33 @@
+<h2>Oteller</h2>
+
+<div style="margin: 12px 0">
+  <a class="btn" href="/admin/hotels/new">Yeni Otel Ekle</a>
+  <a style="margin-left: 8px" href="/admin">← Panele dön</a>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Ad</th>
+      <th>Şehir</th>
+      <th>Yıldız</th>
+      <th>Spa</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each Hotels}}
+    <tr>
+      <td>{{Name}}</td>
+      <td>{{City}}</td>
+      <td>{{Stars}}</td>
+      <td>{{SpaText}}</td>
+      <td>
+        <a href="/admin/hotels/edit/{{Id}}">Düzenle</a> |
+        <a href="/admin/hotels/{{Id}}/rooms">Odalar</a> |
+        <a href="/admin/hotels/delete/{{Id}}">Sil</a>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>

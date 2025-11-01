@@ -1,0 +1,30 @@
+# build çıktıları
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userprefs
+
+# Rider/VS/VSCode
+.vs/
+.idea/
+*.swp
+.vscode/*-workspace.json
+
+# sistem
+.DS_Store
+Thumbs.db
+
+# logs/temp
+*.log
+logs/
+tmp/
+
+# yerel env
+.env
+.env.*
+# NOT: örnek için .env.example dosyası ekleyin
+
+# veritabanı dump vs (isteğe bağlı)
+*.sql.backup

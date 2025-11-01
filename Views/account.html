@@ -1,0 +1,114 @@
+<h2>Hesabım</h2>
+
+<div class="bk-list" style="max-width: 900px; margin: 16px auto">
+  <article class="bk-card">
+    <header class="bk-head">
+      <div class="bk-hotel">Profil</div>
+    </header>
+    <div class="bk-meta" style="display: block; margin-top: 6px; color: #223">
+      <div><b>Ad Soyad:</b> {{User.FullName}}</div>
+      <div><b>E-posta:</b> {{User.Email}}</div>
+    </div>
+
+    <form
+      action="/account/profile"
+      method="post"
+      class="form-inline"
+      style="margin-top: 10px; display: flex; gap: 8px; align-items: center"
+    >
+      <input
+        name="fullName"
+        type="text"
+        placeholder="Yeni ad soyad"
+        style="
+          flex: 1;
+          height: 44px;
+          border: 1px solid var(--edge);
+          border-radius: 10px;
+          padding: 0 12px;
+        "
+      />
+      <button
+        type="submit"
+        class="btn"
+        style="
+          height: 44px;
+          border: 0;
+          border-radius: 10px;
+          background: var(--primary);
+          color: #fff;
+          padding: 0 14px;
+          font-weight: 800;
+        "
+      >
+        Kaydet
+      </button>
+      <a
+        href="/bookings"
+        class="btn"
+        style="
+          height: 44px;
+          display: inline-flex;
+          align-items: center;
+          border: 1px solid var(--edge);
+          border-radius: 10px;
+          padding: 0 12px;
+          font-weight: 800;
+          text-decoration: none;
+        "
+      >
+        Rezervasyonlarım
+      </a>
+      <a
+        href="/auth/logout"
+        class="btn"
+        style="
+          height: 44px;
+          display: inline-flex;
+          align-items: center;
+          border: 1px solid var(--edge);
+          border-radius: 10px;
+          padding: 0 12px;
+          font-weight: 800;
+          text-decoration: none;
+        "
+      >
+        Çıkış
+      </a>
+    </form>
+  </article>
+
+  <h3 style="margin: 20px 0 6px">Son rezervasyonlar</h3>
+
+  {{#if HasRecent}} {{#each Recent}}
+  <article class="bk-card">
+    <header class="bk-head">
+      <div>
+        <div class="bk-hotel">{{HotelName}}</div>
+        <div class="bk-room">{{RoomName}}</div>
+      </div>
+      <span class="bk-status {{StatusCss}}">{{StatusText}}</span>
+    </header>
+    <div class="bk-meta">
+      <div>
+        Giriş: <b>{{CheckInStr}}</b> · Çıkış: <b>{{CheckOutStr}}</b> · Gece:
+        <b>{{Nights}}</b> · Oda: <b>{{Rooms}}</b>
+      </div>
+      <div>Tutar: <b>{{TotalStr}}</b></div>
+    </div>
+    <div class="bk-actions">
+      <form
+        action="/booking/cancel/{{Id}}"
+        method="post"
+        onsubmit="return confirm('Bu rezervasyonu iptal etmek istediğinize emin misiniz?');"
+      >
+        <button class="btn danger" type="submit">İptali İste</button>
+      </form>
+    </div>
+  </article>
+  {{/each}} {{else}}
+  <article class="bk-card">
+    <div class="bk-room">Henüz rezervasyonunuz yok.</div>
+  </article>
+  {{/if}}
+</div>

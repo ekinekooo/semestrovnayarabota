@@ -1,0 +1,16 @@
+<h2>Rezervasyon Onaylandı 🎉</h2>
+<p class="muted">Teşekkürler! Rezervasyon bilgileriniz aşağıda.</p>
+
+<ul class="card">
+  <li><strong>Otel:</strong> {{Hotel.Name}} ({{Hotel.City}})</li>
+  <li><strong>Oda:</strong> {{Room.Name}}</li>
+  <li><strong>Giriş:</strong> {{Booking.CheckIn}}</li>
+  <li><strong>Çıkış:</strong> {{Booking.CheckOut}}</li>
+  <li><strong>Oda Sayısı:</strong> {{Booking.Rooms}}</li>
+  <li><strong>Toplam:</strong> {{Booking.TotalPrice}}</li>
+</ul>
+
+<p>
+  <a class="btn" href="/hotels/{{Hotel.Id}}">Otele dön</a>
+  <a style="margin-left: 8px" href="/hotels">Diğer oteller</a>
+</p>

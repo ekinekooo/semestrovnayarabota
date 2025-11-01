@@ -1,0 +1,15 @@
+<h2>Kayıt</h2>
+{{#if Error}}
+<div class="alert ok" style="background: #1a0f0f; border-color: #6b2a2a">
+  Hata: {{Error}}
+</div>
+{{/if}}
+
+<form class="grid form" method="post" action="/auth/register">
+  <input name="email" type="email" placeholder="E-posta" required />
+  <input name="password" type="password" placeholder="Şifre (min 6)" required />
+  <input name="password2" type="password" placeholder="Şifre tekrar" required />
+  <button class="btn">Kayıt ol</button>
+</form>
+
+<p>Zaten üye misin? <a href="/auth/login">Giriş yap</a></p>

@@ -1,0 +1,161 @@
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <h1 class="hero-title">Hayalindeki tatili ETS ile planla!</h1>
+
+    <!-- SEARCH CARD -->
+    <form
+      id="searchForm"
+      class="search-card"
+      method="get"
+      action="/hotels"
+      autocomplete="off"
+    >
+      <!-- Sekmeler -->
+      <div class="search-tabs" id="js-tabs">
+        <button type="button" class="tab active" data-type="hotel">
+          <span>🏨</span> Otel
+        </button>
+        <button type="button" class="tab" data-type="tour">
+          <span>🧭</span> Tur
+        </button>
+        <button type="button" class="tab" data-type="flight">
+          <span>✈️</span> Uçak
+        </button>
+        <button type="button" class="tab" data-type="villa">
+          <span>🏡</span> Villa
+        </button>
+        <button type="button" class="tab" data-type="bus">
+          <span>🚌</span> Otobüs
+        </button>
+      </div>
+
+      <div class="search-row">
+        <!-- Şehir/Otel -->
+        <div class="input">
+          <label for="searchCity">Nereye gitmek istersin?</label>
+          <input
+            id="searchCity"
+            name="city"
+            placeholder="Şehir / Otel adı yaz"
+          />
+        </div>
+
+        <!-- Giriş -->
+        <div class="input">
+          <label for="checkIn">Giriş Tarihi</label>
+          <input id="checkIn" name="checkin" type="date" />
+        </div>
+
+        <!-- Çıkış -->
+        <div class="input">
+          <label for="checkOut">Çıkış Tarihi</label>
+          <input id="checkOut" name="checkout" type="date" />
+        </div>
+
+        <!-- Misafir -->
+        <div
+          class="guests"
+          id="js-guests-trigger"
+          tabindex="0"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <div class="lbl" id="js-guests-label">2 Misafir</div>
+          <div class="sub">↑ <span id="js-guests-sub">2</span></div>
+          <input type="hidden" name="guests" id="js-guests" value="2" />
+        </div>
+
+        <!-- Ara -->
+        <button class="search-btn" aria-label="Ara" type="submit">🔎</button>
+
+        <!-- Misafir popover -->
+        <div class="guest-popover" id="js-guests-popover" hidden>
+          <div class="gp-row">
+            <div class="gp-title">Yetişkin</div>
+            <div class="gp-ctr">
+              <button type="button" class="gp-btn" data-delta="-1">−</button>
+              <span class="gp-val" id="js-adults">2</span>
+              <button type="button" class="gp-btn" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="gp-row">
+            <div class="gp-title">Çocuk</div>
+            <div class="gp-ctr">
+              <button
+                type="button"
+                class="gp-btn"
+                data-delta="-1"
+                data-target="kids"
+              >
+                −
+              </button>
+              <span class="gp-val" id="js-kids">0</span>
+              <button
+                type="button"
+                class="gp-btn"
+                data-delta="1"
+                data-target="kids"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div class="gp-actions">
+            <button type="button" class="gp-ok" id="js-guests-apply">
+              Uygula
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popüler aramalar -->
+      <div class="popular">
+        <span>Popüler Aramalar:</span>
+        <a href="#" data-q="Erken Rezervasyon Otelleri"
+          >Erken Rezervasyon Otelleri →</a
+        >
+        <a href="#" data-q="Yılbaşı Otelleri">Yılbaşı Otelleri →</a>
+        <a href="#" data-q="Isıtmalı Havuzlu Ara Tatil Otelleri"
+          >Isıtmalı Havuzlu Ara Tatil Otelleri →</a
+        >
+        <a href="#" data-q="29 Ekim Otelleri">29 Ekim Otelleri →</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="hero-curve"></div>
+</div>
+
+<!-- Promolar -->
+<section class="promos">
+  <article class="promo">
+    <div class="circle" style="background-image: url('/img/kis.jpg')"></div>
+    <div class="title">Kış tatili için otel</div>
+    <div class="sub">Seç ve rezervasyon yap.</div>
+  </article>
+
+  <article class="promo">
+    <div class="circle" style="background-image: url('/img/is.jpg')"></div>
+    <div class="title">İş Seyahatleri</div>
+    <div class="sub">Daha konforlu!</div>
+  </article>
+
+  <article class="promo">
+    <div class="circle" style="background-image: url('/img/maximum.jpg')"></div>
+    <div class="title">Maximum ile Cruise</div>
+    <a class="link" href="#">Kampanya Detayı →</a>
+  </article>
+
+  <article class="promo">
+    <div class="circle" style="background-image: url('/img/ucus.jpg')"></div>
+    <div class="title">Özel Uçuş</div>
+    <div class="sub">Uygun biletler.</div>
+  </article>
+
+  <article class="promo">
+    <div class="circle" style="background-image: url('/img/uye.jpg')"></div>
+    <div class="title">Yeni Üyelere</div>
+    <div class="sub">%5 indirim kuponu</div>
+  </article>
+</section>

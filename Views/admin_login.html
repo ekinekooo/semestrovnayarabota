@@ -1,0 +1,11 @@
+<h2>Admin Giriş</h2>
+{{#if Error}}
+<div class="alert ok" style="background: #1a0f0f; border-color: #6b2a2a">
+  Hata: {{Error}}
+</div>
+{{/if}}
+<form class="grid form" method="post" action="/admin/login">
+  <input name="email" type="email" placeholder="E-posta" required />
+  <input name="password" type="password" placeholder="Şifre" required />
+  <button class="btn">Giriş</button>
+</form>

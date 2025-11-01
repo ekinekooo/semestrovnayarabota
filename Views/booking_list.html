@@ -1,0 +1,378 @@
+<div class="ets-wrap ets-account">
+  <!-- sol menü -->
+  <aside class="acc-side">
+    <div class="profile-card">
+      <div class="avatar">ME</div>
+      <div class="name">Mehmet Kaan<br />Emmedik</div>
+      <a class="edit" href="/account">✎</a>
+    </div>
+
+    <nav class="acc-nav">
+      <a href="/account" class="item"><span>👤</span> Profilim</a>
+      <a href="/bookings" class="item active"
+        ><span>🧾</span> Rezervasyonlarım</a
+      >
+
+      <div class="group">
+        <div class="head">Listelerim</div>
+        <a class="sub" href="#">Beğendiklerim</a>
+        <a class="sub" href="#">Kayıtlı Aramalarım</a>
+      </div>
+
+      <a class="item"><span>🎟️</span> Kuponlarım</a>
+
+      <div class="group">
+        <div class="head">Hesap Ayarları</div>
+        <a class="sub" href="#">Kişisel Bilgiler</a>
+        <a class="sub" href="#">Bildirim İzinleri</a>
+        <a class="sub" href="#">Üyelik İşlemleri</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- içerik -->
+  <section class="acc-main">
+    <header class="acc-head">
+      <h1>Rezervasyonlarım</h1>
+      <a href="/booking/new" class="ets-btn add">+ Rezervasyon Ekle</a>
+    </header>
+
+    <!-- sekmeler -->
+    <div class="tabs">
+      <a href="/bookings?tab=all" class="tab {{#if TabAll}}active{{/if}}"
+        >Tümü</a
+      >
+      <a href="/bookings?tab=active" class="tab {{#if TabActive}}active{{/if}}"
+        >Aktif Rezervasyon</a
+      >
+      <a href="/bookings?tab=past" class="tab {{#if TabPast}}active{{/if}}"
+        >Geçmiş Rezervasyon</a
+      >
+      <a
+        href="/bookings?tab=canceled"
+        class="tab {{#if TabCanceled}}active{{/if}}"
+        >İptal Edilmiş</a
+      >
+    </div>
+
+    <!-- tip filtreleri -->
+    <div class="type-chips">
+      <button class="chip on">🏨 Otel</button>
+      <button class="chip">🏡 Villa</button>
+      <button class="chip">✈️ Uçak</button>
+      <button class="chip">🚌 Otobüs</button>
+    </div>
+
+    <!-- LİSTE / BOŞ DURUM -->
+    {{#if Reservations}} {{#each Reservations}}
+    <article class="rez-card">
+      <div class="left">
+        <div class="thumb" style="background-image:url('{{Image}}')"></div>
+      </div>
+
+      <div class="mid">
+        <div class="row1">
+          <div class="title">{{Title}}</div>
+          {{#if StatusTr}}
+          <span class="badge {{#if (eq Status 'confirmed')}}ok{{/if}}"
+            >{{StatusTr}}</span
+          >
+          {{/if}}
+        </div>
+
+        <div class="meta">
+          {{#if Location}}<span>📍 {{Location}}</span>{{/if}}
+          <span>📅 {{CheckIn}} → {{CheckOut}}</span>
+          {{#if Guests}}<span>👥 {{Guests}} kişi</span>{{/if}}
+        </div>
+
+        <div class="tags">
+          {{#if Code}}<span class="tag">Onay Kodu: <b>{{Code}}</b></span
+          >{{/if}} {{#if Payment}}<span class="tag"
+            >Ödeme: <b>{{Payment}}</b></span
+          >{{/if}} {{#if Nights}}<span class="tag">{{Nights}} Gece</span>{{/if}}
+          {{#if Rooms}}<span class="tag">{{Rooms}} Oda</span>{{/if}}
+        </div>
+      </div>
+
+      <div class="right">
+        {{#if Price}}
+        <div class="price">{{Price}} {{Currency}}</div>
+        {{/if}}
+        <div class="actions">
+          {{#if HotelId}}
+          <a class="ets-btn ghost" href="/hotels/{{HotelId}}">Detay</a>
+          {{/if}} {{#if CanCancel}}
+          <a class="ets-btn danger" href="/booking/cancel/{{Id}}">İptal Et</a>
+          {{/if}}
+        </div>
+      </div>
+    </article>
+    {{/each}} {{else}}
+    <div class="empty">
+      <div class="ico">🔒</div>
+      <div class="title">Henüz rezervasyonunuz bulunmuyor</div>
+      <p>
+        EtsTur’un geniş otel ve villa seçeneklerinden birini seçebilir, otobüs
+        ve uçak biletlerinizi alabilirsiniz.
+      </p>
+      <div class="cta-row">
+        <a class="pill" href="/hotels">Otel</a>
+        <a class="pill" href="#">Villa</a>
+        <a class="pill" href="#">Uçak Bileti</a>
+        <a class="pill" href="#">Otobüs Bileti</a>
+      </div>
+      <a class="ets-btn ghost" href="#">Beğendiklerime Git →</a>
+    </div>
+    {{/if}}
+  </section>
+</div>
+
+<style>
+  .ets-account {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+  }
+  .acc-side {
+    background: #fff;
+    border: 1px solid #e9eef5;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .profile-card {
+    position: relative;
+    background: linear-gradient(135deg, #e6f0ff, #ffe7ef);
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    background: #f6f8fb;
+    border: 4px solid #fff;
+    margin: 0 auto;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-card .name {
+    font-weight: 800;
+    color: #0f2236;
+    margin-top: 10px;
+    line-height: 1.2;
+  }
+  .profile-card .edit {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: #0a66ff;
+    text-decoration: none;
+  }
+  .acc-nav .item,
+  .acc-nav .sub {
+    display: block;
+    padding: 10px;
+    border-radius: 10px;
+    color: #0f2236;
+    text-decoration: none;
+  }
+  .acc-nav .item:hover,
+  .acc-nav .sub:hover {
+    background: #f5f8ff;
+  }
+  .acc-nav .item.active {
+    background: #eaf1ff;
+    color: #0a66ff;
+    font-weight: 700;
+  }
+  .acc-nav .group {
+    margin-top: 8px;
+  }
+  .acc-nav .head {
+    font-size: 12px;
+    color: #98a4b3;
+    margin: 6px 0 4px;
+  }
+  .acc-main {
+    background: #fff;
+    border: 1px solid #e9eef5;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .acc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .acc-head h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+  .ets-btn {
+    background: #0a66ff;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .ets-btn.ghost {
+    background: #0a66ff;
+  }
+  .ets-btn.danger {
+    background: #ef4444;
+  }
+  .tabs {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid #eef2f7;
+    margin: 8px 0 14px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 4px;
+    color: #55657a;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab.active {
+    color: #0a66ff;
+    border-color: #0a66ff;
+    font-weight: 700;
+  }
+  .type-chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid #dfe6f2;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .chip.on {
+    background: #e8f2ff;
+    color: #0a66ff;
+    border-color: #cfe1ff;
+  }
+  .rez-card {
+    display: grid;
+    grid-template-columns: 140px 1fr 200px;
+    gap: 14px;
+    border: 1px solid #e9eef5;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px 0;
+    align-items: center;
+    background: #fff;
+  }
+  .thumb {
+    width: 100%;
+    min-height: 100px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+  }
+  .row1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title {
+    font-weight: 800;
+    color: #0f2236;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #eef2f7;
+    color: #394b63;
+  }
+  .badge.ok {
+    background: #e8fbea;
+    color: #15803d;
+  }
+  .meta {
+    color: #66758a;
+    margin: 6px 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tags .tag {
+    background: #f0f4fa;
+    border: 1px solid #e3eaf4;
+    border-radius: 999px;
+    padding: 4px 8px;
+    margin-right: 6px;
+    color: #2a3b52;
+  }
+  .right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f2236;
+  }
+  .empty {
+    border: 1px dashed #dfe6f2;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    background: #fbfcff;
+    margin-top: 6px;
+  }
+  .empty .ico {
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+  .empty .title {
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #0f2236;
+  }
+  .empty p {
+    color: #66758a;
+    margin: 0 0 12px;
+  }
+  .empty .pill {
+    display: inline-block;
+    margin: 0 4px 8px;
+    padding: 8px 12px;
+    border: 1px solid #dfe6f2;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #0f2236;
+  }
+  @media (max-width: 980px) {
+    .ets-account {
+      grid-template-columns: 1fr;
+    }
+    .rez-card {
+      grid-template-columns: 1fr;
+    }
+    .right {
+      text-align: left;
+    }
+  }
+</style>

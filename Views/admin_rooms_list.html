@@ -1,0 +1,226 @@
+<div class="wrap">
+  <header class="head">
+    <h1>{{Title}} — {{Hotel.Name}}</h1>
+    <a class="btn ghost" href="/admin/hotels/{{Hotel.Id}}/rooms"
+      >← Oda listesine dön</a
+    >
+  </header>
+
+  <form class="form" method="post" action="{{Action}}">
+    <!-- Sol: temel -->
+    <section class="card">
+      <h3>Oda Bilgileri</h3>
+
+      <label class="row">
+        <span>Ad</span>
+        <input name="name" value="{{Room.Name}}" required />
+      </label>
+
+      <label class="row">
+        <span>Kapasite</span>
+        <input
+          type="number"
+          min="1"
+          name="capacity"
+          value="{{Room.Capacity}}"
+        />
+      </label>
+
+      <label class="row">
+        <span>Gece Fiyatı (TL)</span>
+        <input
+          type="number"
+          step="0.01"
+          name="price"
+          value="{{Room.PricePerNight}}"
+        />
+      </label>
+
+      <label class="row">
+        <span>Stok (Adet)</span>
+        <input
+          type="number"
+          min="1"
+          name="quantity"
+          value="{{Room.Quantity}}"
+        />
+      </label>
+    </section>
+
+    <!-- Sağ: görsel seçimi -->
+    <section class="card">
+      <h3>Oda Kapak Görseli</h3>
+
+      <div class="preview" id="preview">
+        {{#if Room.ImageUrl}}
+        <img src="{{Room.ImageUrl}}" alt="Oda" />
+        {{else}}
+        <div class="ph">Henüz görsel seçilmedi</div>
+        {{/if}}
+      </div>
+
+      <!-- gizli alan -->
+      <input
+        type="hidden"
+        id="imageUrl"
+        name="image_url"
+        value="{{Room.ImageUrl}}"
+      />
+
+      <div class="grid" id="stockGrid">
+        {{#each StockRoomImages}}
+        <button
+          type="button"
+          class="pick {{#if (eq this ../Room.ImageUrl)}}on{{/if}}"
+          data-url="{{this}}"
+        >
+          <img src="{{this}}" alt="room" />
+        </button>
+        {{/each}} {{#unless StockRoomImages}}
+        <div class="muted">
+          /wwwroot/img/stock-room klasörüne görselleri ekleyin.
+        </div>
+        {{/unless}}
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" type="submit">Kaydet</button>
+      <a class="btn danger" href="/admin/hotels/{{Hotel.Id}}/rooms">İptal</a>
+    </div>
+  </form>
+</div>
+
+<style>
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 960px) {
+    .form {
+      grid-template-columns: 1fr;
+    }
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e9eef5;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .row input {
+    height: 40px;
+    border: 1px solid #dfe6f2;
+    border-radius: 10px;
+    padding: 0 10px;
+  }
+  .btn {
+    background: #0a66ff;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .btn.ghost {
+    background: #e8f2ff;
+    color: #0a66ff;
+  }
+  .btn.danger {
+    background: #ef4444;
+  }
+  .actions {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .preview {
+    border: 1px dashed #dfe6f2;
+    border-radius: 10px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #fbfcff;
+  }
+  .preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ph {
+    color: #8a97a8;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  .pick {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0;
+    background: #fff;
+    cursor: pointer;
+  }
+  .pick.on {
+    border-color: #0a66ff;
+  }
+  .pick img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    display: block;
+  }
+  .muted {
+    color: #7a8798;
+  }
+</style>
+
+<script>
+  (function () {
+    var grid = document.getElementById("stockGrid");
+    var hidden = document.getElementById("imageUrl");
+    var preview = document.getElementById("preview");
+    if (!grid) return;
+
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest(".pick");
+      if (!btn) return;
+
+      grid.querySelectorAll(".pick.on").forEach(function (b) {
+        b.classList.remove("on");
+      });
+      btn.classList.add("on");
+
+      var url = btn.getAttribute("data-url") || "";
+      hidden.value = url;
+      preview.innerHTML = url
+        ? '<img src="' + url + '" alt="Oda" />'
+        : '<div class="ph">Henüz görsel seçilmedi</div>';
+    });
+  })();
+</script>
